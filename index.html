@@ -19,6 +19,40 @@
 <meta property="og:image:alt" content="L'appli Esprit Tactique : une situation de match à un contre deux, trois réponses possibles">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
+<script>
+// Compteur de visites sans cookie, résumé de compteur.js du site (qui l'explique).
+// Clé vide : rien n'est envoyé. Il ne retarde jamais l'arrivée sur le formulaire.
+(function () {
+  try {
+    var cle = 'phc_wGEc9qBXhpZSmFQ8FDtDngksEbjGXmyJYELwfbYNDiex';
+    var n = navigator;
+    if (!cle || location.hostname !== 'attente.esprittactique.fr') return;
+    if (n.globalPrivacyControl === true || n.doNotTrack === '1' || n.webdriver === true) return;
+    var venuDe = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : '';
+    var interne = /(^|\.)esprittactique\.fr$/.test(venuDe);
+    var p = new URLSearchParams(location.search);
+    var propre = function (t) {
+      return (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-').slice(0, 30).replace(/^-+|-+$/g, '') || undefined;
+    };
+    var iphone = /iphone|ipad|ipod/i.test(n.userAgent) || (/macintosh/i.test(n.userAgent) && n.maxTouchPoints > 1);
+    fetch('https://eu.i.posthog.com/i/v0/e/', {
+      method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({
+        api_key: cle, event: 'site_visite',
+        distinct_id: 'site-' + Math.random().toString(36).slice(2) + Date.now().toString(36),
+        properties: {
+          $process_person_profile: false, $geoip_disable: true,
+          page: 'liste-attente', entree: !interne, provenance: interne ? undefined : venuDe || 'direct',
+          video: propre(p.get('c')), reseau: propre(p.get('s')),
+          appareil: /android/i.test(n.userAgent) ? 'android' : iphone ? 'iphone' : 'ordinateur',
+        },
+      }),
+    }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
 <script>location.replace("https://d996c5e4.sibforms.com/serve/MUIFADjsaCu3YsnQfcCugmMrCCI_URgMJcVmI0aL4hy1SMn3YNZuArKDYZuQ5oG4UYgEtjYJtZdIWIUl6BX81ODwbN4oq47iIKXVwe0v3uaBIWXQwEgIYtzDlZCEr8l-Q4zslQPgxD9ZfBSotps_DNTL70Mgc-ZwGmG1HuGh0q7jUpqN9Z1Z-NF_9PwQGrVYHVDXsrqnBSR8_2j8mQ==");</script>
 <style>body{background:#06110A;color:#F4F7F2;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}a{color:#8EF03A}</style>
 </head>
